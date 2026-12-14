@@ -45,12 +45,25 @@ addToast('Upload failed, retry?', { kind: 'error', duration: 8000 });
 
 Live example on the [Svelte REPL](https://svelte.dev/repl/hello-world?version=5) (placeholder until the demo page ships).
 
+## Background tabs
+
+Timers keep running while a tab is hidden, so a toast can be gone before the user returns. Opt in during component init:
+
+```ts
+import { autoPause } from 'svelte-toast';
+
+autoPause();
+```
+
+`autoPause()` wires `visibilitychange` to pause every open toast on hide and resume it on show, and tears itself down with the component. `pauseWhenHidden()` is the lower-level variant returning a teardown.
+
 ## Layout
 
 ```
 src/toast.ts      store, timers, pause/resume bookkeeping
 src/Toast.svelte  live region, styles, hover and focus hooks
 src/index.ts      public exports
+src/focus/        background-tab auto-pause hooks
 ```
 
 ## Scripts
